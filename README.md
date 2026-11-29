@@ -48,8 +48,21 @@ Each instruction is written on its own line. Instructions and keywords are upper
 | `MUL` | `MUL name value` | Multiplies a variable by a number or another variable. |
 | `DIV` | `DIV name value` | Divides a variable by a number or another variable. |
 | `OUT` | `OUT value` or `OUT "text"` | Prints a variable's value or a text string. |
+| `IN` | `IN type name` | Reads a value from the user and stores it in a variable. |
 | `IF` | `IF left operator right` | Starts a conditional block. The block runs when the condition is true. |
 | `ENDIF` | `ENDIF` | Ends an `IF` block. |
+
+### IN types
+
+The `IN` instruction reads a line from standard input and converts it to the specified type:
+
+| Type | Syntax example | Stored value |
+| --- | --- | --- |
+| Integer | `IN INT age` | An integer (`int`) |
+| Floating-point number | `IN FLOAT price` | A floating-point number (`float`) |
+| String | `IN STR name` | Text (`str`) |
+
+The type comes first, followed by the variable name. For example, `IN INT age` waits for the user to enter a value, then stores the converted integer in the `age` variable. The entered value must be valid for the selected type.
 
 ### Comparison operators
 
@@ -82,6 +95,18 @@ MUL x 2
 
 OUT "Result: "
 OUT x
+OUT "\\n"
+```
+
+### Input example
+
+This program asks the user to enter their age and then prints the value:
+
+```basic
+OUT "Enter your age: "
+IN INT age
+OUT "Your age is: "
+OUT age
 OUT "\\n"
 ```
 
@@ -132,7 +157,7 @@ KVC-BASIC/
 
 ## Current scope
 
-KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, and simple conditional blocks using `IF` and `ENDIF`. Loops and `ELSE` blocks are not implemented yet.
+KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, user input with `IN` (`INT`, `FLOAT`, and `STR`), and simple conditional blocks using `IF` and `ENDIF`. Loops and `ELSE` blocks are not implemented yet.
 
 ## Contributing
 
