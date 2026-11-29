@@ -4,7 +4,7 @@ A small BASIC-inspired interpreter written in Python. KVC-BASIC reads `.kbs` sou
 
 ## Requirements
 
-- Python 3
+- Python 3.10+ (uses structural pattern matching)
 - No third-party dependencies
 
 ## Getting started
@@ -48,8 +48,25 @@ Each instruction is written on its own line. Instructions and keywords are upper
 | `MUL` | `MUL name value` | Multiplies a variable by a number or another variable. |
 | `DIV` | `DIV name value` | Divides a variable by a number or another variable. |
 | `OUT` | `OUT value` or `OUT "text"` | Prints a variable's value or a text string. |
+| `IF` | `IF left operator right` | Starts a conditional block. The block runs when the condition is true. |
+| `ENDIF` | `ENDIF` | Ends an `IF` block. |
 
-A semicolon (`;`) introduces a comment. Text output supports the `\n` escape sequence for a newline.
+### Comparison operators
+
+KVC-BASIC currently supports these operators in `IF` conditions:
+
+| Operator | Meaning |
+| --- | --- |
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+
+An `IF` block must be closed with `ENDIF`. When its condition is false, the instructions inside the block are skipped.
+
+A semicolon (`;`) introduces a comment. Text output supports the `\\n` escape sequence for a newline.
 
 ## Example program
 
@@ -65,13 +82,25 @@ MUL x 2
 
 OUT "Result: "
 OUT x
-OUT "\n"
+OUT "\\n"
 ```
 
-Run it with:
+### Conditional example
+
+```basic
+SET score 75
+
+IF score >= 50
+    OUT "You passed!"
+ENDIF
+```
+
+The message is printed only when `score` is greater than or equal to `50`.
+
+Run a `.kbs` program with:
 
 ```bash
-python interpreter.py examples/basic_demo.kbs
+python interpreter.py path/to/your_program.kbs
 ```
 
 ## Project structure
@@ -101,11 +130,9 @@ KVC-BASIC/
 - `examples/` — contains example BASIC programs.
 - `.github/` — contains GitHub issue and pull request templates.
 
-Python bytecode, cache directories, virtual environments, and local editor files are excluded through `.gitignore`.
-
 ## Current scope
 
-KVC-BASIC is an early, minimal interpreter. The implemented instruction set covers numeric variables, basic arithmetic, and output. It does not currently include control-flow features such as conditions or loops.
+KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, and simple conditional blocks using `IF` and `ENDIF`. Loops and `ELSE` blocks are not implemented yet.
 
 ## Contributing
 
