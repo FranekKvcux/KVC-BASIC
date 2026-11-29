@@ -83,4 +83,6 @@ KVC-BASIC is an early, minimal interpreter. The implemented instruction set cove
 
 ## License
 
-No license has been specified for this repository yet. Unless a license is added, the project is not explicitly granted for reuse, modification, or redistribution.
+KVC-BASIC is distributed under the **KVC-BASIC Permissive Attribution License 1.0**. You may use, modify, publish, distribute, and even sell copies or modified versions of the code, provided that you preserve the original copyright notice, credit the original author, and do not present KVC-BASIC or a derivative as an entirely original project created by you.
+
+See the [LICENSE](LICENSE) file for the complete terms.
