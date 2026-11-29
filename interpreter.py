@@ -89,6 +89,18 @@ def interpret_and_execute(parsed_code):
             else:
                 false_if = False
 
+        elif instruction == "IN":
+            type_ = parsed_line["type"]
+            if type_ == "INT":
+                user = input()
+                variables[parsed_line["name"]] = int(user)
+            elif type_ == "STR":
+                user = input()
+                variables[parsed_line["name"]] = str(user)
+            elif type_ == "FLOAT":
+                user = input()
+                variables[parsed_line["name"]] = float(user)
+
 if __name__ == "__main__":
     if sys.argv[1]:
         if sys.argv[1].endswith(".kbs"):

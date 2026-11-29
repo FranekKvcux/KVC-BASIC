@@ -1,0 +1,13 @@
+; EXAMPLE OF "IN" INSTRUCTION
+
+OUT "What is your name? > "
+IN STR name
+
+OUT "How old are you? > "
+IN INT age
+
+OUT "You are "
+OUT name
+OUT " and you are "
+OUT age
+OUT " years old!"

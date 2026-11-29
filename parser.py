@@ -84,6 +84,14 @@ def parser_code(code):
                     "instr": "ENDIF"
                 })
 
+        # in
+            elif words[i] == "IN":
+                parsed_code.append({
+                    "instr": "IN",
+                    "type": words[i+1],
+                    "name": words[i+2]
+                })
+
     # DEBUG
     #for x in parsed_code:
         #print(x)
