@@ -38,7 +38,15 @@ def interpret_and_execute(parsed_code):
                 variables[parsed_line["arg1"]] /= parsed_line["arg2"]
 
         if instruction == "OUT":
-            pass
+            if instruction == "OUT":
+                value = parsed_line["arg1"]
+
+                if parsed_line.get("is_string", False):
+                    print(value)
+                elif value in variables:
+                    print(variables[value])
+                else:
+                    print(value)
 
 
 if __name__ == "__main__":

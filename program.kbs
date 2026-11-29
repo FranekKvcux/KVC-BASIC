@@ -7,11 +7,11 @@ SUB z y     ; subtract y from z     z=10
 MUL x z     ; multiplie x with z    x=250
 DIV y x     ; divide x from y       y=0.04
 
-OUT "x="
+; OUT "x="
 OUT x
-OUT "\ny="
+; OUT "\ny="
 OUT y
-OUT "\nz="
+; OUT "\nz="
 OUT z
 
 ; OUT:
