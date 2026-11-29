@@ -49,7 +49,7 @@ Each instruction is written on its own line. Instructions and keywords are upper
 | `DIV` | `DIV name value` | Divides a variable by a number or another variable. |
 | `OUT` | `OUT value` or `OUT "text"` | Prints a variable's value or a text string. |
 
-A semicolon (`;`) introduces a comment. Text output supports the `\\n` escape sequence for a newline.
+A semicolon (`;`) introduces a comment. Text output supports the `\n` escape sequence for a newline.
 
 ## Example program
 
@@ -65,7 +65,7 @@ MUL x 2
 
 OUT "Result: "
 OUT x
-OUT "\\n"
+OUT "\n"
 ```
 
 Run it with:
