@@ -1,14 +1,38 @@
 import sys
 import parser as p
 
+def evaluate_condition(left, operator, right):
+    match operator:
+        case "==":
+            return left == right
+        case "!=":
+            return left != right
+        case ">=":
+            return left >= right
+        case "<=":
+            return left <= right
+        case ">":
+            return left > right
+        case "<":
+            return left < right
+
+    raise ValueError(f"Unknown operator: {operator}")
+
 def read(file):
     with open(file, "r", encoding="utf-8") as f:
         return f.read()
 
 def interpret_and_execute(parsed_code):
-    variables = {}
+    variables = {}  # name: value
+    false_if = False # if "IF" is False it will skip until it will not be "ENDIF"
     for parsed_line in parsed_code:
         instruction = parsed_line["instr"]
+
+        if instruction == "ENDIF":
+            false_if = False
+
+        if false_if:
+            continue
 
         if instruction == "SET":
             variables[parsed_line["arg1"]] = parsed_line["arg2"]
@@ -47,6 +71,23 @@ def interpret_and_execute(parsed_code):
 
             print(value, end="")
 
+        elif instruction == "IF":
+            operator = parsed_line["operator"]
+            if parsed_line["left"] in variables:
+                left = variables[parsed_line["left"]]
+            else:
+                left = float(parsed_line["left"])
+
+            if parsed_line["right"] in variables:
+                right = variables[parsed_line["right"]]
+            else:
+                right = float(parsed_line["right"])
+
+            result = evaluate_condition(left, operator, right)
+            if not result:
+                false_if = True
+            else:
+                false_if = False
 
 if __name__ == "__main__":
     if sys.argv[1]:

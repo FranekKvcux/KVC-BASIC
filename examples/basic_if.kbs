@@ -1,0 +1,11 @@
+; EXAMPLE OF 'IF' STATEMENTS
+
+SET a 7
+
+IF a < 18
+OUT "You are not an adult"
+ENDIF
+
+IF a >= 18
+OUT "You are an adult"
+ENDIF
