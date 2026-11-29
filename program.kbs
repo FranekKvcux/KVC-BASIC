@@ -13,8 +13,3 @@ OUT x
 OUT y
 ; OUT "\nz="
 OUT z
-
-; OUT:
-; x=250
-; y=0.04
-; z=10
