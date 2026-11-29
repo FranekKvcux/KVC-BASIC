@@ -166,6 +166,13 @@ KVC-BASIC/
 | `LICENSE` | The project's Unlicense terms. |
 | `README.md` | Project overview, setup instructions, language reference, and examples. |
 
+## In plan to add
+| `ELSE` | If "IF" is not True |
+| `LOOP` | Loop forever |
+| `ENDLOOP` | End of LOOP |
+| `SBR name` | Create a subroutine |
+| `CAL name ` | Call a subroutine |
+
 ## Current scope
 
 KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, user input with `IN` (`INT`, `FLOAT`, and `STR`), and simple conditional blocks using `IF` and `ENDIF`. Loops and `ELSE` blocks are not implemented yet.
