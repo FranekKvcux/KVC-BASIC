@@ -13,31 +13,31 @@ def interpret_and_execute(parsed_code):
         if instruction == "SET":
             variables[parsed_line["arg1"]] = parsed_line["arg2"]
 
-        if instruction == "ADD":
+        elif instruction == "ADD":
             if parsed_line["arg2"] in variables:
                 variables[parsed_line["arg1"]] += variables[parsed_line["arg2"]]
             else:
                 variables[parsed_line["arg1"]] += parsed_line["arg2"]
 
-        if instruction == "SUB":
+        elif instruction == "SUB":
             if parsed_line["arg2"] in variables:
                 variables[parsed_line["arg1"]] -= variables[parsed_line["arg2"]]
             else:
                 variables[parsed_line["arg1"]] -= parsed_line["arg2"]
 
-        if instruction == "MUL":
+        elif instruction == "MUL":
             if parsed_line["arg2"] in variables:
                 variables[parsed_line["arg1"]] *= variables[parsed_line["arg2"]]
             else:
                 variables[parsed_line["arg1"]] *= parsed_line["arg2"]
 
-        if instruction == "DIV":
+        elif instruction == "DIV":
             if parsed_line["arg2"] in variables:
                 variables[parsed_line["arg1"]] /= variables[parsed_line["arg2"]]
             else:
                 variables[parsed_line["arg1"]] /= parsed_line["arg2"]
 
-        if instruction == "OUT":
+        elif instruction == "OUT":
             value = parsed_line["arg1"]
 
             if parsed_line.get("is_string", False):
