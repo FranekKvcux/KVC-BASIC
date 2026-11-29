@@ -7,4 +7,4 @@ MUL x 2
 
 OUT "Result: "
 OUT x
-OUT "\\n"
+OUT "\n"
