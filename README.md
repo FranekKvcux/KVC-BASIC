@@ -9,18 +9,30 @@ A small BASIC-inspired interpreter written in Python. KVC-BASIC reads `.kbs` sou
 
 ## Getting started
 
-1. Clone the repository:
+Clone the repository:
 
-   ```bash
-   git clone https://github.com/FranekKvcux/KVC-BASIC.git
-   cd KVC-BASIC
-   ```
+```bash
+git clone https://github.com/FranekKvcux/KVC-BASIC.git
+cd KVC-BASIC
+```
 
-2. Run a BASIC program:
+Run the included example:
 
-   ```bash
-   python interpreter.py program.kbs
-   ```
+```bash
+python interpreter.py examples/basic_demo.kbs
+```
+
+Expected output:
+
+```text
+Result: 50
+```
+
+You can also create your own `.kbs` file and pass its path to the interpreter:
+
+```bash
+python interpreter.py path/to/your_program.kbs
+```
 
 The interpreter currently expects a source file with the `.kbs` extension.
 
@@ -37,11 +49,11 @@ Each instruction is written on its own line. Instructions and keywords are upper
 | `DIV` | `DIV name value` | Divides a variable by a number or another variable. |
 | `OUT` | `OUT value` or `OUT "text"` | Prints a variable's value or a text string. |
 
-A semicolon (`;`) can be used to introduce a comment in a line.
+A semicolon (`;`) introduces a comment. Text output supports the `\\n` escape sequence for a newline.
 
-## Example
+## Example program
 
-Create a file named `program.kbs`:
+The following program is available at [`examples/basic_demo.kbs`](examples/basic_demo.kbs):
 
 ```basic
 ; A short KVC-BASIC example
@@ -56,33 +68,49 @@ OUT x
 OUT "\\n"
 ```
 
-Run it:
+Run it with:
 
 ```bash
-python interpreter.py program.kbs
-```
-
-Output:
-
-```text
-Result: 50
+python interpreter.py examples/basic_demo.kbs
 ```
 
 ## Project structure
 
 ```text
 KVC-BASIC/
-├── interpreter.py   # Executes parsed instructions
-├── parser.py        # Parses .kbs source code
-└── program.kbs      # Example BASIC program
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   ├── feature_request.md
+│   │   └── config.yml
+│   └── PULL_REQUEST_TEMPLATE.md
+├── examples/
+│   └── basic_demo.kbs
+├── .gitignore
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── SECURITY.md
+├── interpreter.py
+└── parser.py
 ```
+
+- `interpreter.py` — executes parsed instructions.
+- `parser.py` — parses `.kbs` source code.
+- `examples/` — contains example BASIC programs.
+- `.github/` — contains GitHub issue and pull request templates.
+
+Python bytecode, cache directories, virtual environments, and local editor files are excluded through `.gitignore`.
 
 ## Current scope
 
 KVC-BASIC is an early, minimal interpreter. The implemented instruction set covers numeric variables, basic arithmetic, and output. It does not currently include control-flow features such as conditions or loops.
 
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. The repository also includes a [Code of Conduct](CODE_OF_CONDUCT.md) and a [Security Policy](SECURITY.md).
+
 ## License
 
-KVC-BASIC is distributed under the **KVC-BASIC Permissive Attribution License 1.0**. You may use, modify, publish, distribute, and even sell copies or modified versions of the code, provided that you preserve the original copyright notice, credit the original author, and do not present KVC-BASIC or a derivative as an entirely original project created by you.
-
-See the [LICENSE](LICENSE) file for the complete terms.
+KVC-BASIC is released under the [Unlicense](LICENSE), placing the work in the public domain to the extent permitted by law. See the `LICENSE` file for the complete terms.
