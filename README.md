@@ -167,6 +167,8 @@ KVC-BASIC/
 | `README.md` | Project overview, setup instructions, language reference, and examples. |
 
 ## In plan to add
+| Instruction | Description |
+| --- | --- |
 | `ELSE` | If "IF" is not True |
 | `LOOP` | Loop forever |
 | `ENDLOOP` | End of LOOP |
