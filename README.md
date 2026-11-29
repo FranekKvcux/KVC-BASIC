@@ -150,10 +150,21 @@ KVC-BASIC/
 └── parser.py
 ```
 
-- `interpreter.py` — executes parsed instructions.
-- `parser.py` — parses `.kbs` source code.
-- `examples/` — contains example BASIC programs.
-- `.github/` — contains GitHub issue and pull request templates.
+### Main files and directories
+
+| Path | Purpose |
+| --- | --- |
+| `interpreter.py` | Entry point: loads a `.kbs` file, runs the parser, and executes the resulting instructions. |
+| `parser.py` | Converts KVC-BASIC source code into instructions the interpreter can execute. |
+| `examples/` | Contains example KVC-BASIC programs; currently includes `basic_demo.kbs`. |
+| `.github/ISSUE_TEMPLATE/` | Issue templates for bug reports and feature requests, plus issue-form configuration. |
+| `.github/PULL_REQUEST_TEMPLATE.md` | Template to help contributors describe pull requests. |
+| `.gitignore` | Excludes Python cache files, virtual environments, local environment files, and common editor files. |
+| `CONTRIBUTING.md` | Guidelines for contributing to the project. |
+| `CODE_OF_CONDUCT.md` | Community participation guidelines. |
+| `SECURITY.md` | Instructions and policy for reporting security issues. |
+| `LICENSE` | The project's Unlicense terms. |
+| `README.md` | Project overview, setup instructions, language reference, and examples. |
 
 ## Current scope
 
