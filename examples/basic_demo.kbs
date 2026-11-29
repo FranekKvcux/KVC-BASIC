@@ -1,0 +1,10 @@
+; A short KVC-BASIC example
+SET x 15
+SET y 10
+
+ADD x y
+MUL x 2
+
+OUT "Result: "
+OUT x
+OUT "\\n"
