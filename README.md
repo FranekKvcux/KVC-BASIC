@@ -1,6 +1,6 @@
 # KVC-BASIC
 
-A small BASIC-inspired interpreter written in Python. KVC-BASIC reads `.kbs` source files, parses a simple set of instructions, and executes them in order.
+A small Assembly-inspired interpreter written in Python. KVC-BASIC reads `.kbs` source files, parses a simple set of instructions, and executes them in order.
 
 ## Requirements
 
