@@ -24,14 +24,20 @@ def read(file):
 
 def interpret_and_execute(parsed_code):
     variables = {}  # name: value
-    skip_if = False # if "IF" is False it will skip until it will not be "ENDIF"
+    else_on = False # if "IF" is False it will skip until it will not be "ENDIF" or "ELSE"
     for parsed_line in parsed_code:
         instruction = parsed_line["instr"]
 
         if instruction == "ENDIF":
-            skip_if = False
+            else_on = False
 
-        if skip_if:
+        if instruction == "ELSE":
+            if else_on:
+                else_on = False
+            else:
+                else_on = True
+
+        if else_on:
             continue
 
         if instruction == "SET":
@@ -85,9 +91,9 @@ def interpret_and_execute(parsed_code):
 
             result = evaluate_condition(left, operator, right)
             if not result:
-                skip_if = True
+                else_on = True
             else:
-                skip_if = False
+                else_on = False
 
         elif instruction == "IN":
             type_ = parsed_line["type"]

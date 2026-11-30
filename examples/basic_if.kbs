@@ -1,11 +1,9 @@
 ; EXAMPLE OF 'IF' STATEMENTS
 
-SET a 7
+SET a 12
 
 IF a < 18
-OUT "You are not an adult"
-ENDIF
-
-IF a >= 18
-OUT "You are an adult"
+OUT "You are not an adult\n"
+ELSE
+OUT "You are an adult\n"
 ENDIF
