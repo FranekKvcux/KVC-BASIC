@@ -1,6 +1,6 @@
 # KVC-BASIC
 
-A small BASIC-inspired interpreter written in Python. KVC-BASIC reads `.kbs` source files, parses a simple set of instructions, and executes them in order.
+A small Assembly-inspired interpreter written in Python. KVC-BASIC reads `.kbs` source files, parses a simple set of instructions, and executes them in order.
 
 ## Requirements
 
@@ -48,8 +48,21 @@ Each instruction is written on its own line. Instructions and keywords are upper
 | `MUL` | `MUL name value` | Multiplies a variable by a number or another variable. |
 | `DIV` | `DIV name value` | Divides a variable by a number or another variable. |
 | `OUT` | `OUT value` or `OUT "text"` | Prints a variable's value or a text string. |
+| `IN` | `IN type name` | Reads a value from the user and stores it in a variable. |
 | `IF` | `IF left operator right` | Starts a conditional block. The block runs when the condition is true. |
 | `ENDIF` | `ENDIF` | Ends an `IF` block. |
+
+### IN types
+
+The `IN` instruction reads a line from standard input and converts it to the specified type:
+
+| Type | Syntax example | Stored value |
+| --- | --- | --- |
+| Integer | `IN INT age` | An integer (`int`) |
+| Floating-point number | `IN FLOAT price` | A floating-point number (`float`) |
+| String | `IN STR name` | Text (`str`) |
+
+The type comes first, followed by the variable name. For example, `IN INT age` waits for the user to enter a value, then stores the converted integer in the `age` variable. The entered value must be valid for the selected type.
 
 ### Comparison operators
 
@@ -82,6 +95,18 @@ MUL x 2
 
 OUT "Result: "
 OUT x
+OUT "\\n"
+```
+
+### Input example
+
+This program asks the user to enter their age and then prints the value:
+
+```basic
+OUT "Enter your age: "
+IN INT age
+OUT "Your age is: "
+OUT age
 OUT "\\n"
 ```
 
@@ -125,14 +150,34 @@ KVC-BASIC/
 └── parser.py
 ```
 
-- `interpreter.py` — executes parsed instructions.
-- `parser.py` — parses `.kbs` source code.
-- `examples/` — contains example BASIC programs.
-- `.github/` — contains GitHub issue and pull request templates.
+### Main files and directories
+
+| Path | Purpose |
+| --- | --- |
+| `interpreter.py` | Entry point: loads a `.kbs` file, runs the parser, and executes the resulting instructions. |
+| `parser.py` | Converts KVC-BASIC source code into instructions the interpreter can execute. |
+| `examples/` | Contains example KVC-BASIC programs; currently includes `basic_demo.kbs`. |
+| `.github/ISSUE_TEMPLATE/` | Issue templates for bug reports and feature requests, plus issue-form configuration. |
+| `.github/PULL_REQUEST_TEMPLATE.md` | Template to help contributors describe pull requests. |
+| `.gitignore` | Excludes Python cache files, virtual environments, local environment files, and common editor files. |
+| `CONTRIBUTING.md` | Guidelines for contributing to the project. |
+| `CODE_OF_CONDUCT.md` | Community participation guidelines. |
+| `SECURITY.md` | Instructions and policy for reporting security issues. |
+| `LICENSE` | The project's Unlicense terms. |
+| `README.md` | Project overview, setup instructions, language reference, and examples. |
+
+## In plan to add
+| Instruction | Description |
+| --- | --- |
+| `ELSE` | If "IF" is not True |
+| `LOOP` | Loop forever |
+| `ENDLOOP` | End of LOOP |
+| `SBR name` | Create a subroutine |
+| `CAL name ` | Call a subroutine |
 
 ## Current scope
 
-KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, and simple conditional blocks using `IF` and `ENDIF`. Loops and `ELSE` blocks are not implemented yet.
+KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, user input with `IN` (`INT`, `FLOAT`, and `STR`), and simple conditional blocks using `IF` and `ENDIF`. Loops and `ELSE` blocks are not implemented yet.
 
 ## Contributing
 
