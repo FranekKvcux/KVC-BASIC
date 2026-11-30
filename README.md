@@ -172,9 +172,10 @@ KVC-BASIC/
 ## In plan to add
 | Instruction | Description |
 | --- | --- |
-| `ELSE` | If "IF" is not True |
 | `LOOP` | Loop forever |
 | `ENDLOOP` | End of LOOP |
+| `JMP .label` | Jump to the label |
+| `.label` | Create a label |
 | `SBR name` | Create a subroutine |
 | `CAL name ` | Call a subroutine |
 
