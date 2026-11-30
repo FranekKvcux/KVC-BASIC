@@ -177,11 +177,11 @@ KVC-BASIC/
 | `JMP .label` | Jump to the label |
 | `.label` | Create a label |
 | `SBR name` | Create a subroutine |
-| `CAL name ` | Call a subroutine |
+| `CALL name ` | Call a subroutine |
 
 ## Current scope
 
-KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, user input with `IN` (`INT`, `FLOAT`, and `STR`), and simple conditional blocks using `IF` and `ENDIF`. Loops and `ELSE` blocks are not implemented yet.
+KVC-BASIC is an early, minimal interpreter. It currently supports numeric variables, basic arithmetic, output, user input with `IN` (`INT`, `FLOAT`, and `STR`), and simple conditional blocks using `IF`, `ELSE` and `ENDIF`. Loops are not implemented yet.
 
 ## Contributing
 
