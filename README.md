@@ -117,7 +117,9 @@ OUT "\\n"
 SET score 75
 
 IF score >= 50
-    OUT "You passed!"
+OUT "You passed!"
+ELSE
+OUT "You failed!"
 ENDIF
 ```
 
