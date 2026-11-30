@@ -50,6 +50,7 @@ Each instruction is written on its own line. Instructions and keywords are upper
 | `OUT` | `OUT value` or `OUT "text"` | Prints a variable's value or a text string. |
 | `IN` | `IN type name` | Reads a value from the user and stores it in a variable. |
 | `IF` | `IF left operator right` | Starts a conditional block. The block runs when the condition is true. |
+| `ELSE` | `ELSE` | Runs if condition `IF` is False |
 | `ENDIF` | `ENDIF` | Ends an `IF` block. |
 
 ### IN types
